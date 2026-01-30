@@ -1,0 +1,21 @@
+﻿# PHP
+/vendor/
+/.idea/
+/.vscode/
+/.env.local
+/.env.local.php
+/.env.*.local
+/var/
+/node_modules/
+/.phpunit.result.cache
+/.vendor/
+# composer
+/vendor/
+/composer.phar
+# Symfony logs and caches
+/var/
+/public/bundles/
+# OS
+Thumbs.db
+.DS_Store
+

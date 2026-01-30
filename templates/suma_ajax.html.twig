@@ -1,0 +1,37 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Suma AJAX{% endblock %}
+
+{% block body %}
+<h1>Suma con AJAX</h1>
+<form id="sumaForm">
+    <label>Valor A: <input type="number" step="any" name="a" id="a"></label><br>
+    <label>Valor B: <input type="number" step="any" name="b" id="b"></label><br>
+    <button type="submit">Sumar</button>
+</form>
+<div id="result" style="margin-top:1em;font-weight:bold"></div>
+
+<script>
+document.getElementById('sumaForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  const a = document.getElementById('a').value;
+  const b = document.getElementById('b').value;
+  fetch('{{ path('suma_ajax_calc') }}', {
+    method: 'POST',
+    headers: {'Content-Type':'application/x-www-form-urlencoded'},
+    body: new URLSearchParams({a: a, b: b})
+  }).then(r => {
+    if (!r.ok) return r.json().then(j => { throw j; });
+    return r.json();
+  }).then(data => {
+    if (data.success) {
+      document.getElementById('result').innerText = 'Resultado: ' + data.sum;
+    } else {
+      document.getElementById('result').innerText = 'Error: ' + (data.error || 'Error en la petición');
+    }
+  }).catch(err => {
+    document.getElementById('result').innerText = 'Error: ' + (err && err.error ? err.error : 'Error de red');
+  });
+});
+</script>
+{% endblock %}
