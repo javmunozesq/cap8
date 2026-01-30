@@ -1,4 +1,4 @@
-﻿# PHP
+# PHP
 /vendor/
 /.idea/
 /.vscode/
@@ -19,3 +19,4 @@
 Thumbs.db
 .DS_Store
 
+\n# Do not commit actual environment files\n.env\n
